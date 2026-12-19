@@ -2,7 +2,7 @@
 
 **From Crossing to Prime Correlations: A Conditional Lean Formalization of the Scalar-Comparison Route to Artin Holomorphy and ERH**
 
-Author: Brandon R. Thomas, assisted by AI systems (see [Use of AI Systems](#use-of-ai-systems)).
+Author: Brandon R. Thomas, assisted by AI systems (see [Use of AI Systems](#use-of-ai-systems)). Contact: [brandon.thomas.r@gmail.com](mailto:brandon.thomas.r@gmail.com).
 
 This repository contains a Lean 4 library of 99 modules and a paper ([`paper/unified_artin_proof.tex`](paper/unified_artin_proof.tex), [`paper/unified_artin_proof.md`](paper/unified_artin_proof.md)). Together they give a conditional route from a volume comparison stated by OpenAI to the Riemann hypothesis and to Artin's holomorphy conjecture.
 

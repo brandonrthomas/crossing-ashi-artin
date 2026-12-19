@@ -1,6 +1,7 @@
 # From Crossing to Prime Correlations:  A Conditional Lean Formalization of the Scalar-Comparison Route to Artin Holomorphy and ERH
 
 **Brandon R. Thomas**, assisted by AI systems (see [Use of AI systems](#use-of-ai-systems))  
+[brandon.thomas.r@gmail.com](mailto:brandon.thomas.r@gmail.com)  
 18 December 2026
 
 ## Abstract
