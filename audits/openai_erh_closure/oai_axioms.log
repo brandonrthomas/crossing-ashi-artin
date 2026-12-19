@@ -1,0 +1,24 @@
+OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf : ∀ (A : Type) [inst : Field A] [inst_1 : CharZero A]
+  [Algebra.IsAlgebraic ℚ A], ∃ H, H.ProductFormula
+'OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine : ∀ (K : Type) [inst : Field K]
+  [inst_1 : NumberField K],
+  ∃ g,
+    Differentiable ℂ g ∧
+      g 1 ≠ 0 ∧
+        (∀ (s : ℂ), 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧
+          ∀ (s : ℂ), 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2
+'OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis : RiemannHypothesis
+'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OAI.NumberTheory.GRH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'ProductTest.arch_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductTest.family_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductTest.family_test_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

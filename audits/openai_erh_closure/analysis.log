@@ -1,0 +1,30 @@
+TARGET_CONSTANTS 37614 DUPLICATES 199 [OAI.NumberTheory.ExtendedRiemannHypot
+CLASHES_WITH_BASE 12 [Finite.equivFin.congr_simp, AlternatingMap.constOfIsEmp
+SAFE 37485 UNSAFE 0 PARTIAL 129
+REPLAY_OK ms=84153
+POST_REPLAY missing=0 [] type_mismatch=0 []
+GRAPH nodes=166459 missing_refs=0
+modules listed: 1081 | parts histogram: [('3', 996), ('1', 85)]
+duplicate names: 199 | distinct: 134 | last components: [('eq_1', 106), ('congr_simp', 71), ('eq_3', 6), ('eq_2', 6), ('eq_4', 6), ('eq_def', 4)] | kinds: [('thm', 134)]
+clashes with base: [('Finite.equivFin.congr_simp', 'thm'), ('AlternatingMap.constOfIsEmpty.congr_simp', 'thm'), ('ZeroHom.mk.congr_simp', 'thm'), ('Filter.hyperfilter.congr_simp', 'thm'), ('LinearIsometryEquiv.congr_simp', 'thm'), ('ZMod.ringEquivCongr.congr_simp', 'thm'), ('ContinuousMap.toLp.congr_simp', 'thm'), ('ZMod.stdAddChar.congr_simp', 'thm'), ('AddMonoidHom.mk.congr_simp', 'thm'), ('Finsupp.equivFunOnFinite.congr_simp', 'thm'), ('MeasureTheory.Measure.haar.congr_simp', 'thm'), ('Height.logHeight.eq_1', 'thm')]
+opaque targets: 44
+   5 OAI.NumberTheory.Transcendence.Arith.Scl
+   3 OAI.NumberTheory.Transcendence.Arith.Scl.AppKey
+   2 OAI.NumberTheory.Transcendence.Arith.Scl.Cuts
+   10 OAI.NumberTheory.Transcendence.Arith.Scl.Generate
+   1 OAI.NumberTheory.Transcendence.Arith.Scl.Pack
+   4 OAI.NumberTheory.Transcendence.Arith.Scl.Rules
+   9 OAI.NumberTheory.Transcendence.Arith.Scl.Search
+   4 OAI.NumberTheory.Transcendence.Arith.Scl.Simplex
+   2 OAI.NumberTheory.Transcendence.Shared.GenericPoint
+   3 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
+   1 OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore
+partial targets: 129 | by last component: [('_unsafe_rec', 129)]
+OAI.NumberTheory.ExtendedRiemannHypothesis.ColdPrice.exists_pf | kind thm | constants reached 92664 | of the library 9329 in 222 modules | axioms ['Classical.choice', 'Quot.sound', 'propext'] | library opaque reached ['OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore.evalBundle'] | base opaque reached 54 | partial reached 0 | missing 0
+OAI.NumberTheory.ExtendedRiemannHypothesis.Price.localProductFormula | kind thm | constants reached 92491 | of the library 9196 in 219 modules | axioms ['Classical.choice', 'Quot.sound', 'propext'] | library opaque reached ['OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore.evalBundle'] | base opaque reached 54 | partial reached 0 | missing 0
+OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine | kind thm | constants reached 129206 | of the library 21512 in 949 modules | axioms ['Classical.choice', 'Quot.sound', 'propext'] | library opaque reached ['OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore.evalBundle'] | base opaque reached 55 | partial reached 0 | missing 0
+OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis | kind thm | constants reached 130481 | of the library 21515 in 949 modules | axioms ['Classical.choice', 'Quot.sound', 'propext'] | library opaque reached ['OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore.evalBundle'] | base opaque reached 55 | partial reached 0 | missing 0
+OAI.NumberTheory.GRH.generalized_riemann_hypothesis | kind thm | constants reached 135887 | of the library 22629 in 1012 modules | axioms ['Classical.choice', 'Quot.sound', 'propext'] | library opaque reached ['OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore.evalBundle'] | base opaque reached 56 | partial reached 0 | missing 0
+OAI.NumberTheory.ERH.extended_riemann_hypothesis | kind thm | constants reached 129375 | of the library 21517 in 950 modules | axioms ['Classical.choice', 'Quot.sound', 'propext'] | library opaque reached ['OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore.evalBundle'] | base opaque reached 55 | partial reached 0 | missing 0
+OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction | kind thm | constants reached 132908 | of the library 22607 in 1010 modules | axioms ['Classical.choice', 'Quot.sound', 'propext'] | library opaque reached ['OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore.evalBundle'] | base opaque reached 55 | partial reached 0 | missing 0
+OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction | kind thm | constants reached 132908 | of the library 22607 in 1010 modules | axioms ['Classical.choice', 'Quot.sound', 'propext'] | library opaque reached ['OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore.evalBundle'] | base opaque reached 55 | partial reached 0 | missing 0
