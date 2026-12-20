@@ -18,7 +18,9 @@ For two certificates of the same packet rows, with orders `q` and `q'`, we prove
 `∑ i, q i * q' i ≤ ∑ h < m, blockOrder q lead h * blockOrder q' lead' h`
 
 (`pivotOverlap`), with equality when the two certificates coincide
-(`pivotOverlap_self`).
+(`pivotOverlap_self`). The same argument gives the inequality for certificates at any
+finite nonempty family of slots, with products over the slots in place of the products
+of two orders (`pivotOverlap_multi`).
 
 The proof is by levels. For a subspace `U` of the row space, call a column `h` a
 *last column* of `U` if some vector of `U` has its last nonzero coordinate at `h`.
@@ -29,7 +31,9 @@ level-`j` span is a leading column of the certificate at level `j`
 above `j` in the first certificate and above `k` in the second are independent and
 lie in both level spans; hence the two sets of leading columns have at least that
 many common elements (`card_common_le`). Summing over the levels gives
-the inequality.
+the inequality. For several slots one level is chosen at every slot: the packet rows
+above all the chosen levels are independent and lie in every one of the level spans
+(`card_common_le_multi`).
 -/
 
 set_option autoImplicit false
@@ -256,6 +260,78 @@ theorem pivotOverlap_self (T : ScalarSlot L q row lead) {m : ℕ}
     ∑ h ∈ range m, blockOrder q lead h * blockOrder q lead h = ∑ i, q i * q i := by
   simp_rw [blockOrder_mul_self T]
   exact dmass _ lead m hm
+
+section Multi
+
+variable {S : Type} [Fintype S] {qs lds : S → I → ℕ} {rws : S → I → ℕ → F}
+
+/-- Several slots, with one level `J s` at every slot `s`: the packets of order above
+`J s` at every slot are independent and lie in every level span, so the certificates
+share at least as many leading columns. -/
+theorem card_common_le_multi [Nonempty S] {m : ℕ} (hL : ∀ i, L i ∈ through F m)
+    (T : ∀ s, ScalarSlot L (qs s) (rws s) (lds s)) (J : S → ℕ) :
+    (univ.filter fun i => ∀ s, J s < qs s i).card ≤
+      ((range m).filter fun h => ∀ s, h ∈ leadSet (qs s) (lds s) (J s)).card := by
+  classical
+  obtain ⟨s₀⟩ := ‹Nonempty S›
+  let b : {i : I // ∀ s, J s < qs s i} → ℕ → F := fun i => L i.val
+  have hb : LinearIndependent F b :=
+    ((T s₀).packets (J s₀)).comp (fun i : {i : I // ∀ s, J s < qs s i} =>
+      (⟨i.val, i.property s₀⟩ : {i // J s₀ < qs s₀ i}))
+      (fun a a' h => by
+        have hval := congrArg Subtype.val h
+        exact Subtype.ext hval)
+  have hUm : Submodule.span F (Set.range b) ≤ through F m :=
+    Submodule.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hL i.val)
+  have hUs : ∀ s, Submodule.span F (Set.range b) ≤ filteredSpan L (qs s) (J s) := fun s =>
+    Submodule.span_mono (by rintro _ ⟨i, rfl⟩; exact ⟨⟨i.val, i.property s⟩, rfl⟩)
+  have h := finrank_le_card_of_last_mem hUm
+    ((range m).filter fun h => ∀ s, h ∈ leadSet (qs s) (lds s) (J s))
+    (fun v hv h hh hl => by
+      refine mem_filter.mpr ⟨mem_range.mpr ?_,
+        fun s => last_mem_leadSet (T s) (hUs s hv) hh hl⟩
+      by_contra hm
+      exact hh (hUm hv h (not_lt.mp hm)))
+  rw [finrank_span_eq_card hb, Fintype.card_subtype] at h
+  exact h
+
+/-- **Pivot overlap for several slots.** For slot certificates of the same packet rows at
+a finite nonempty family of slots, the products of the outputs over the slots overlap at
+least as much as the products of the packets. For two slots this is `pivotOverlap`. -/
+theorem pivotOverlap_multi [Nonempty S] {m : ℕ} (hL : ∀ i, L i ∈ through F m)
+    (T : ∀ s, ScalarSlot L (qs s) (rws s) (lds s)) :
+    ∑ i, ∏ s, qs s i ≤ ∑ h ∈ range m, ∏ s, blockOrder (qs s) (lds s) h := by
+  classical
+  have hN : ∀ s i, qs s i ≤ ∑ i, qs s i := fun s i =>
+    single_le_sum (fun _ _ => Nat.zero_le _) (mem_univ i)
+  calc ∑ i, ∏ s, qs s i
+      = ∑ i, ∏ s, ∑ j ∈ range (∑ i, qs s i), (if j < qs s i then 1 else 0) := by
+        refine sum_congr rfl fun i _ => prod_congr rfl fun s _ => ?_
+        rw [sum_levels (hN s i)]
+    _ = ∑ J ∈ Fintype.piFinset (fun s => range (∑ i, qs s i)),
+          (univ.filter fun i => ∀ s, J s < qs s i).card := by
+        simp_rw [prod_univ_sum]
+        rw [sum_comm]
+        refine sum_congr rfl fun J _ => ?_
+        rw [card_filter]
+        refine sum_congr rfl fun i _ => ?_
+        rw [prod_boole]
+        simp
+    _ ≤ ∑ J ∈ Fintype.piFinset (fun s => range (∑ i, qs s i)),
+          ((range m).filter fun h => ∀ s, h ∈ leadSet (qs s) (lds s) (J s)).card :=
+        sum_le_sum fun J _ => card_common_le_multi hL T J
+    _ = ∑ h ∈ range m, ∏ s, ∑ j ∈ range (∑ i, qs s i),
+          (if h ∈ leadSet (qs s) (lds s) j then 1 else 0) := by
+        simp_rw [prod_univ_sum, card_filter]
+        rw [sum_comm]
+        refine sum_congr rfl fun h _ => sum_congr rfl fun J _ => ?_
+        rw [prod_boole]
+        simp
+    _ ≤ ∑ h ∈ range m, ∏ s, blockOrder (qs s) (lds s) h :=
+        sum_le_sum fun h _ => prod_le_prod
+          (fun s _ => levels_le_blockOrder (qs s) (lds s) (hN s) h)
+
+end Multi
 
 end Flag
 

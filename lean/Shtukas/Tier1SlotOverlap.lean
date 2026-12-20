@@ -17,6 +17,8 @@ for the packet orders (`SlotPresented`).
 * `slot_overlap`: for any two slots `(g, s)` and `(g', t)`,
   `∑ i, p i (g, s) * p i (g', t) ≤ ∑ h, out h (g, s) * out h (g', t)`.
 * `slot_overlap_self`: equality when the two slots coincide.
+* `slot_overlap_multi`: the same inequality for a finite nonempty family of slots, with
+  products over the family in place of the products of two values.
 * `normBill_nonneg`: the Euclidean norm bill is nonnegative. A packet of positive
   mass is active at some slot, so its row is nonzero by independence of the active
   rows; a nonzero integral row has norm at least one.
@@ -80,6 +82,20 @@ theorem slot_overlap_self (hb : ∀ i a g t, (d i a).1 g t = 0 ∨ (d i a).1 g t
     (fun h => blockOrder (fun i => slotOrder d i g t) lead h *
       blockOrder (fun i => slotOrder d i g t) lead h) m] at h
   exact_mod_cast h.symm
+
+/-- **Pivot overlap at several slots**, for the packets and outputs of a slot presentation:
+for a finite nonempty family of slots `(g s, t s)`,
+`∑ i, ∏ s, p i (g s, t s) ≤ ∑ h, ∏ s, out h (g s, t s)`. -/
+theorem slot_overlap_multi {S : Type} [Fintype S] [Nonempty S]
+    (hb : ∀ i a g t, (d i a).1 g t = 0 ∨ (d i a).1 g t = 1)
+    (ht : ∀ i, rows i ∈ through ℚ m) (hp : SlotPresented d rows out) (g : S → G) (t : S → ℝ) :
+    ∑ i, ∏ s, (∑ a, d i a : Adm G).1 (g s) (t s) ≤ ∑ h, ∏ s, (out h).1 (g s) (t s) := by
+  choose row lead T _ ho using fun s => hp (g s) (t s)
+  simp_rw [packet_apply hb, ho]
+  have h := pivotOverlap_multi ht T
+  rw [← Fin.sum_univ_eq_sum_range
+    (fun h => ∏ s, blockOrder (fun i => slotOrder d i (g s) (t s)) (lead s) h) m] at h
+  exact_mod_cast h
 
 /-- A nonzero integral row on the first `m` columns has Euclidean norm at least one. -/
 theorem one_le_rowNorm {row : ℕ → ℚ} (hm : row ∈ through ℚ m) (hz : ∀ k, ∃ z : ℤ, row k = z)

@@ -27,7 +27,7 @@ Checks:
 4. Exact file set and SHA-256 digests of the 11 stage axiom transcripts in
    `audits/`, plus exact row counts, absence of `error:` lines,
    and standard-axiom subsets (`<= {propext, Classical.choice, Quot.sound}`)
-   (`3,299` rows, `3,293` distinct names), plus a check that every cited Stage-3g
+   (`3,302` rows, `3,296` distinct names), plus a check that every cited Stage-3g
    (`N1`/`N2`), Tier-1 (`T0`-`T3`, `H1`-`H3`, `I1`-`I5`) and Tier-1 positivity
    (`W1`-`W8`) declaration has a standard-axiom row in the transcript of its batch.
 5. Presence of repair and honest conditional-scope sentinels (including the
@@ -233,9 +233,9 @@ PINNED_SHA = {
     "Tier1GammaComparison.lean": "de51c27d374113d42897558fb4825e1b87af788d77d95ed6c4f9a91de0af2c60",
     "Tier1GammaForm.lean": "4ef39f7093ab6c56623d6352710454d1f281165910ad7aa5304c6bea5322ffd2",
     "Tier1Indicator.lean": "8cbd91e0aebff4635966c860e4c010a4d2e15210b54b8832431ace99d7078036",
-    "Tier1PivotOverlap.lean": "de7268668f2f65ade102717d4e710e0f2cb4564f078126082e2fdd44c3bd36c9",
+    "Tier1PivotOverlap.lean": "6c309309036a2fd9796ad7e90346f353097a7ca91afb0637cf20c998319f4a09",
     "Tier1ShellInterface.lean": "eb4498ce4bbe875a4e278647b2b7679603b79a264f5e3c5d4270ae89013eb367",
-    "Tier1SlotOverlap.lean": "e9ea7e71e2fb745fd85ea34899acb534578b041dc6d99d17dd0df1885598e175",
+    "Tier1SlotOverlap.lean": "c3d874612ad2b50af5c8baaeaad21785bcd95414887580304c6981c5a30043e6",
     "TrackBScalarMean.lean": "5355af7685a0e405ca6767d958d969ca168a8165a7a0667443f7ec56110de447",
     "TrackBUnifiedBridge.lean": "b1bc76716c1126e1d4c26505c0296fef5d7a66047f9b3f3b785a32c882bd50ab",
 }
@@ -252,10 +252,10 @@ AXIOM_TRANSCRIPTS = [
     ("stage3f_axioms.log", 216, "08cbaa43cf5f298c5b5013abbb69f83a57a0d01f23b315a345a0ccb42d60ac4e"),
     ("stage3g_axioms.log", 244, "44d6816945fde9e187f0c6cc02fdfba2d5ccfbd14096d5853301b736b09fef76"),
     ("tier1_axioms.log", 1068, "bb4844adfd27cfd6ff1594fa28a61eb3166ba3946f642b0c6623999336f3d7cc"),
-    ("tier1_positivity_axioms.log", 160, "c1bd90010e3ac23dbddf8eb3401c764cfda718bd30a7dcf2032eac0a00c73bd4"),
+    ("tier1_positivity_axioms.log", 163, "9021dc216ae09302545001b809670a185dd23d03676d9a8392e409fb0a3dbfdb"),
 ]
-EXPECTED_TRANSCRIPT_ROWS = 3299
-EXPECTED_TRANSCRIPT_DISTINCT = 3293
+EXPECTED_TRANSCRIPT_ROWS = 3302
+EXPECTED_TRANSCRIPT_DISTINCT = 3296
 # Cited keys whose declarations must appear in the named transcript with standard axioms.
 STAGE3G_KEYS = ("N1", "N2")
 STAGE3G_TRANSCRIPT = "stage3g_axioms.log"

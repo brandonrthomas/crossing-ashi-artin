@@ -15,7 +15,7 @@ This file records the fresh, isolated Lean 4.37 build and kernel-replay verifica
 - **Names:** before publication the 91 modules that existed at that time, their namespaces and three declarations were renamed, and a few comment lines reworded, to remove the labels of the development process. No statement or proof was changed; Section 2 records the comparison that checks this. The eight positivity modules were written afterwards, under their present names.
 
 ## 2. Fresh Isolated Cold Build & Kernel Replay (This Exact Checkout)
-All 100 modules (99 submodules + root `Shtukas.lean`) were compiled from scratch on 2026-12-17, strictly sequentially, in topological order into a clean private output directory with `LEAN_PATH` restricted strictly to that output directory plus the eight third-party Lake packages (`mathlib`, `batteries`, `aesop`, `Qq`, `proofwidgets`, `plausible`, `importGraph`, `LeanSearchClient`). Each module was compiled from the directory of the Lean sources (`$ROOT`) with:
+All 100 modules (99 submodules + root `Shtukas.lean`) were compiled from scratch on 2026-12-19, strictly sequentially, in topological order into a clean private output directory with `LEAN_PATH` restricted strictly to that output directory plus the eight third-party Lake packages (`mathlib`, `batteries`, `aesop`, `Qq`, `proofwidgets`, `plausible`, `importGraph`, `LeanSearchClient`). Each module was compiled from the directory of the Lean sources (`$ROOT`) with:
 
 ```bash
 lean -j1 --memory=8192 \
@@ -24,15 +24,15 @@ lean -j1 --memory=8192 \
   -R "$ROOT" "$src" -o "$OUT/$rel.olean" -i "$OUT/$rel.ilean"
 ```
 
-- **Cold build result:** `100/100` modules exited `0` (`483s` sequential wall time), with **`0` diagnostic bytes** (`0` errors, `0` warnings).
-- **Kernel replay (`Lean.Kernel.Environment.replay`, driver `audits/tools/Replay.lean`):** Replayed all `6,845` target constants (`5,405` from the 56 Stages 1–3g modules, `1,268` Tier-1 kernel records and `172` from the eight positivity modules), read from the `.olean` parts (`exported`, `server`, `private`) of all 100 modules, into a base environment containing only external imports:
+- **Cold build result:** `100/100` modules exited `0` (`486s` sequential wall time), with **`0` diagnostic bytes** (`0` errors, `0` warnings).
+- **Kernel replay (`Lean.Kernel.Environment.replay`, driver `audits/tools/Replay.lean`):** Replayed all `6,848` target constants (`5,405` from the 56 Stages 1–3g modules, `1,268` Tier-1 kernel records and `175` from the eight positivity modules), read from the `.olean` parts (`exported`, `server`, `private`) of all 100 modules, into a base environment containing only external imports:
   - Base clashes: `0`
   - Post-replay missing constants: `0`
   - Post-replay type mismatches: `0`
   - Repeated same-name entries across modules: `21` (`6` `congr_simp`, `15` `eq_1`), belonging to `16` generated auxiliary declarations that Lean emits in each module that needs them; all entries of each name are the same declaration (same universe parameters, type and value).
-- **Transitive axiom closure (`audits/tools/axiom_closure.py`; reverse reachability from every axiom node over the reachable constant graph: `98,109` nodes, `0` missing references):**
-  - Target constant axiom histogram (`6,845` constants; in parentheses the shares of the Tier-1 modules and of the positivity modules):
-    - `5,890`: `{Classical.choice, Quot.sound, propext}` (`1,115`; `162`)
+- **Transitive axiom closure (`audits/tools/axiom_closure.py`; reverse reachability from every axiom node over the reachable constant graph: `98,113` nodes, `0` missing references):**
+  - Target constant axiom histogram (`6,848` constants; in parentheses the shares of the Tier-1 modules and of the positivity modules):
+    - `5,893`: `{Classical.choice, Quot.sound, propext}` (`1,115`; `165`)
     - `569`: `{propext}` (`141`; `3`)
     - `273`: `∅` (axiom-free) (`8`; `0`)
     - `97`: `{Quot.sound, propext}` (`4`; `7`)
@@ -49,10 +49,11 @@ lean -j1 --memory=8192 \
   - `3` entries (the generated syntax declaration, macro and unexpander of the notation `⊞₂`) agree once the renaming is also applied to the names they quote, namely those of the notation and of `box`.
 
   The renaming therefore changed names only, and the addition of the positivity modules changed no earlier declaration.
+- **Comparison with the build of 2026-12-17:** the library was built in the same way on 2026-12-17, before three theorems on several slots were added to it (`card_common_le_multi` and `pivotOverlap_multi` in `Tier1PivotOverlap`, `slot_overlap_multi` in `Tier1SlotOverlap`). That build and the present one were compared over all 100 modules, with no renaming: each of the `18,506` entries of the earlier build has a counterpart of the same name here and agrees with it in the sense of the first item above, and the present build has `9` further entries, the three theorems once in each part. The addition therefore changed no earlier declaration.
 
 ## 3. Stage Axiom Transcripts (`audits/*_axioms.log`)
 
-The eleven transcripts hold the output of `#print axioms`, printed by Lean on 2026-12-17 against the build of Section 2, for the declarations that were probed when each stage was added to the library, in the same order and under their present names. Every row of the first ten agrees with the corresponding row of the transcript that preceded the renaming; the eleventh was first printed on this build. Every row was matched against the kernel closure above:
+The eleven transcripts hold the output of `#print axioms`, printed by Lean on 2026-12-19 against the build of Section 2, for the declarations that were probed when each stage was added to the library, in the same order and under their present names. The first ten files are identical, byte for byte, to those printed on 2026-12-17 against the build of that day, and every row of them agrees with the corresponding row of the transcript that preceded the renaming. The eleventh has the `160` rows that were printed on 2026-12-17 and three new rows, for the three theorems on several slots. Every row was matched against the kernel closure above:
 
 | Log file | Stage | Rows | Matches kernel closure | Absent from release |
 |---|---|---:|---:|---:|
@@ -66,11 +67,11 @@ The eleven transcripts hold the output of `#print axioms`, printed by Lean on 20
 | `stage3f_axioms.log` | 3f | 216 | 216 | 0 |
 | `stage3g_axioms.log` | 3g | 244 | 244 | 0 |
 | `tier1_axioms.log` | Tier 1 | 1,068 | 1,068 | 0 |
-| `tier1_positivity_axioms.log` | Tier 1, positivity | 160 | 160 | 0 |
-| **Total** | **1–3g, Tier 1** | **3,299** (`3,293` distinct names) | **3,299** | **0** |
+| `tier1_positivity_axioms.log` | Tier 1, positivity | 163 | 163 | 0 |
+| **Total** | **1–3g, Tier 1** | **3,302** (`3,296` distinct names) | **3,302** | **0** |
 
 Notes:
-- Five generated auxiliary names (`trivialMassTerm.eq_1`, which appears three times, and `finAbv.congr_simp`, `CorrelationReads.{bill,error,net}.eq_1`, each appearing twice) account for the `6` duplicate rows between `3,299` total rows and `3,293` distinct constant names. The `1,068` Tier-1 rows are pairwise distinct, one for each distinct public constant of the 35 Tier-1 modules (a generated name present in two Tier-1 modules is probed once), and disjoint from the nine stage logs. The `160` positivity rows are pairwise distinct, one for each public constant of the eight positivity modules, and disjoint from the ten other logs: `157` report `{Classical.choice, Quot.sound, propext}` and `3` report `{propext}`. One of them, `Shtukas.Stage3b.ashiEnergy.eq_1`, is a generated equation lemma for a definition of an earlier module, which Lean emits in `Tier1EnergyComparison`. The other `12` of the `172` kernel records of these modules are private. The `244` Stage-3g rows are pairwise distinct and disjoint from the eight earlier logs.
+- Five generated auxiliary names (`trivialMassTerm.eq_1`, which appears three times, and `finAbv.congr_simp`, `CorrelationReads.{bill,error,net}.eq_1`, each appearing twice) account for the `6` duplicate rows between `3,302` total rows and `3,296` distinct constant names. The `1,068` Tier-1 rows are pairwise distinct, one for each distinct public constant of the 35 Tier-1 modules (a generated name present in two Tier-1 modules is probed once), and disjoint from the nine stage logs. The `163` positivity rows are pairwise distinct, one for each public constant of the eight positivity modules, and disjoint from the ten other logs: `160` report `{Classical.choice, Quot.sound, propext}` and `3` report `{propext}`. One of them, `Shtukas.Stage3b.ashiEnergy.eq_1`, is a generated equation lemma for a definition of an earlier module, which Lean emits in `Tier1EnergyComparison`. The other `12` of the `175` kernel records of these modules are private. The `244` Stage-3g rows are pairwise distinct and disjoint from the eight earlier logs.
 - The Stage-3g transcript (`172` rows from `Stage3gArtinEulerFactors`, `72` from `Stage3gArtinHostBridge`, including the generated `Rat.HeightOneSpectrum.primesEquiv.congr_simp` outside the `Shtukas.Stage3g` namespace) probes `244` of the `311` Stage-3g kernel records; every row reports `{Classical.choice, Quot.sound, propext}`. Probe rows count generated auxiliaries, not authored theorems.
 - The probes were run with `set_option linter.auxLemma false`, so the transcripts contain axiom rows only.
 
