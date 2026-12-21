@@ -40,7 +40,7 @@ The dependency graph (165 MB) and the inventory of constants (6 MB) written by t
 ## Limits
 
 - This is a check of Lean theorems as the library states them. Whether its definitions of prices express the tensor functionals of the preprints is a separate question, treated in Section 9.4 of the paper; it is not formalized.
-- OpenAI's own comparison tool was not run.
+- OpenAI's own comparison tool was not run. An independent check by M. O. Rubinstein ([OpenAI ERH Lean Check](https://mrubinst.github.io/openai-erh-lean-check/), last updated 12 December 2026, on the earlier commit `0a7d702ba75db81ba09de7600adeefcd637588c1` of `openai/math`) reports that it ran that tool on both challenge files of this family and that both were accepted. Its 1,083 modules are the 1,081 of `modules.txt` together with the two challenge files, and the SHA-256 digests that it publishes for these 1,083 source files agree with the digests of the same files at the commit used here. That check was made before this record; it was not repeated or examined here.
 - Mathlib was taken from its prebuilt cache and was not replayed.
 - The proof in Appendix B of the paper that the product test implies the simultaneous comparison is a written proof. Only the product test itself is a Lean theorem.
 
